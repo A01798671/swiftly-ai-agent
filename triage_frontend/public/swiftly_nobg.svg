@@ -1,0 +1,46 @@
+<svg viewBox="0 0 560 125" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+  <linearGradient id="cr_tg" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%"   stop-color="#2C2420"/>
+    <stop offset="100%" stop-color="#5C3A1A"/>
+  </linearGradient>
+  <filter id="cr_fs">
+    <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#8B3A00" flood-opacity="0.25"/>
+  </filter></defs>
+
+  
+<defs>
+  <linearGradient id="cr_p" x1="76" y1="31" x2="76" y2="83" gradientUnits="userSpaceOnUse">
+    <stop offset="0%"   stop-color="#E8A020"/>
+    <stop offset="60%"  stop-color="#C46A00"/>
+    <stop offset="100%" stop-color="#8B3A00"/>
+  </linearGradient>
+  <radialGradient id="cr_glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%"   stop-color="#D4700A" stop-opacity="0.25"/>
+    <stop offset="100%" stop-color="#D4700A" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<circle cx="76" cy="78" r="55" fill="url(#cr_glow)"/>
+<g transform="translate(76,78)" filter="url(#cr_fs)">
+  <path d="M 0,-7 C 11,-16 12,-30 0,-44 C -12,-30 -11,-16 0,-7" fill="url(#cr_p)" transform="rotate(0.0000)" opacity="1.0"/>
+<path d="M 0,-7 C 11,-16 12,-30 0,-44 C -12,-30 -11,-16 0,-7" fill="url(#cr_p)" transform="rotate(51.4286)" opacity="0.985"/>
+<path d="M 0,-7 C 11,-16 12,-30 0,-44 C -12,-30 -11,-16 0,-7" fill="url(#cr_p)" transform="rotate(102.8571)" opacity="0.97"/>
+<path d="M 0,-7 C 11,-16 12,-30 0,-44 C -12,-30 -11,-16 0,-7" fill="url(#cr_p)" transform="rotate(154.2857)" opacity="0.955"/>
+<path d="M 0,-7 C 11,-16 12,-30 0,-44 C -12,-30 -11,-16 0,-7" fill="url(#cr_p)" transform="rotate(205.7143)" opacity="0.94"/>
+<path d="M 0,-7 C 11,-16 12,-30 0,-44 C -12,-30 -11,-16 0,-7" fill="url(#cr_p)" transform="rotate(257.1429)" opacity="0.925"/>
+<path d="M 0,-7 C 11,-16 12,-30 0,-44 C -12,-30 -11,-16 0,-7" fill="url(#cr_p)" transform="rotate(308.5714)" opacity="0.91"/>
+
+  <circle r="11" fill="#8B3A00"/>
+  <circle r="7"  fill="#D4700A"/>
+  <circle r="3.5" fill="#F5C050"/>
+</g>
+  <text x="142" y="84"
+        font-family="'Trebuchet MS','Arial Black',Arial,sans-serif"
+        font-size="54" font-weight="800"
+        fill="url(#cr_tg)" letter-spacing="-2">Swiftly</text>
+  <line x1="142" y1="97" x2="410" y2="97" stroke="#C8A878" stroke-width="0.8" opacity="0.55"/>
+  <text x="144" y="114"
+        font-family="Arial,Helvetica,sans-serif"
+        font-size="11" font-weight="600"
+        fill="#8B5E2A" letter-spacing="4">AI  SUPPORT  TRIAGE</text>
+</svg>
