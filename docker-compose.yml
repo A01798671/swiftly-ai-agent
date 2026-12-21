@@ -1,0 +1,53 @@
+services:
+  backend:
+    build:
+      context: ./triage_agent
+      dockerfile: Dockerfile
+    container_name: triage_backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ./triage_agent/.env
+        required: false
+    environment:
+      USE_REAL_CLASSIFIER: ${USE_REAL_CLASSIFIER:-false}
+      USE_REAL_URGENCY: ${USE_REAL_URGENCY:-false}
+      USE_REAL_RAG: ${USE_REAL_RAG:-false}
+      USE_REAL_ROUTER: ${USE_REAL_ROUTER:-false}
+      USE_REAL_LLM_SUMMARY: ${USE_REAL_LLM_SUMMARY:-false}
+      RAG_ENDPOINT: ${RAG_ENDPOINT:-http://rag:8001}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:8501,http://localhost:3001}
+    depends_on:
+      - rag
+    restart: unless-stopped
+
+  rag:
+    build:
+      context: ./triage_agent
+      dockerfile: Dockerfile.rag
+    container_name: triage_rag
+    ports:
+      - "8001:8001"
+    env_file:
+      - path: ./triage_agent/.env
+        required: false
+    environment:
+      USE_MOCK_RAG: ${USE_MOCK_RAG:-true}
+      TNS_ADMIN: ${TNS_ADMIN:-/app/wallet}
+    # Uncomment for real Oracle RAG. Keep the wallet off the image and out of Git.
+    # volumes:
+    #   - ./triage_agent/wallet:/app/wallet:ro
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./triage_frontend
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-http://localhost:8000}
+    container_name: triage_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,48 @@
+# Reference workflow for building and pushing images to OCI Container Registry.
+# Automatic deploys on push to main are disabled. Run this workflow manually
+# from the Actions tab after configuring repository secrets and variables.
+name: Build and Deploy to OCI
+
+on:
+  workflow_dispatch:
+
+env:
+  OCI_REGION: ${{ vars.OCI_REGION }}
+  OCIR_REGISTRY: ${{ vars.OCIR_REGISTRY }}
+
+jobs:
+  build-and-push:
+    name: Build & Push to OCIR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Log in to OCI Container Registry
+        run: |
+          echo "${{ secrets.OCI_AUTH_TOKEN }}" | docker login \
+            "${{ env.OCIR_REGISTRY }}" \
+            --username "${{ secrets.OCI_TENANCY_NAMESPACE }}/${{ secrets.OCI_USERNAME }}" \
+            --password-stdin
+
+      - name: Build and push backend
+        run: |
+          docker build -t ${{ env.OCIR_REGISTRY }}/${{ secrets.OCI_TENANCY_NAMESPACE }}/triage-backend:latest \
+            ./triage_agent
+          docker push ${{ env.OCIR_REGISTRY }}/${{ secrets.OCI_TENANCY_NAMESPACE }}/triage-backend:latest
+
+      - name: Build and push RAG
+        run: |
+          docker build -f triage_agent/Dockerfile.rag \
+            -t ${{ env.OCIR_REGISTRY }}/${{ secrets.OCI_TENANCY_NAMESPACE }}/triage-rag:latest \
+            ./triage_agent
+          docker push ${{ env.OCIR_REGISTRY }}/${{ secrets.OCI_TENANCY_NAMESPACE }}/triage-rag:latest
+
+      - name: Build and push frontend
+        run: |
+          docker build \
+            --build-arg REACT_APP_API_URL="${{ vars.REACT_APP_API_URL }}" \
+            -t ${{ env.OCIR_REGISTRY }}/${{ secrets.OCI_TENANCY_NAMESPACE }}/triage-frontend:latest \
+            ./triage_frontend
+          docker push ${{ env.OCIR_REGISTRY }}/${{ secrets.OCI_TENANCY_NAMESPACE }}/triage-frontend:latest
